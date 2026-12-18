@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export const WHEEL_DB_URL = 'https://cyberxwin81.github.io/cyberxseason2/data/db.json'
+export const WHEEL_DB_URL = 'https://raw.githubusercontent.com/sorokin1969s-hash/cyberx-wheel/main/data/db.json'
 export const RATING_URL = 'https://cyberxwin81.github.io/cyberxseason2/#/rating'
 const REFRESH_MS = 20000
 
