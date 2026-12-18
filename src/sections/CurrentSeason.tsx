@@ -174,7 +174,7 @@ export default function CurrentSeason() {
               <div className="secret-prize relative flex aspect-[8/3] items-center justify-center overflow-hidden">
                 <img
                   src="assets/prize-flash.webp"
-                  alt="12 банок энергетика Flash"
+                  alt="8 банок энергетика Flash"
                   className="secret-prize-img h-[88%] w-auto object-contain"
                 />
                 <span className="clip-tag absolute left-3 top-3 bg-primary px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-primary-foreground">
@@ -183,7 +183,7 @@ export default function CurrentSeason() {
               </div>
               <div className="p-4 text-center">
                 <p className="text-sm font-bold leading-snug text-foreground">
-                  12 банок энергетика Flash
+                  8 банок энергетика Flash
                 </p>
                 <p className="mt-0.5 text-xs font-semibold uppercase tracking-widest text-primary">
                   Спонсор FLASH

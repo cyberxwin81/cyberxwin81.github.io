@@ -106,7 +106,7 @@ export default function PastSeason() {
                   <div className="relative h-full flex-1">
                     <img
                       src="assets/prize-7-10.png"
-                      alt="7–10 место — 8 банок энергетика VOLT"
+                      alt="7–10 место — 12 банок энергетика VOLT"
                       loading="lazy"
                       className="h-full w-full object-contain p-4 transition-transform duration-200 group-hover:scale-[1.04]"
                     />
@@ -124,7 +124,7 @@ export default function PastSeason() {
                   </span>
                 </div>
                 <div className="p-4 text-center">
-                  <p className="text-sm font-bold leading-snug">8 банок энергетика VOLT</p>
+                  <p className="text-sm font-bold leading-snug">12 банок энергетика VOLT</p>
                   <p className="mt-1 text-xs text-muted-foreground">Энергетик VOLT — спонсор</p>
                 </div>
               </div>
