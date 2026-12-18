@@ -72,7 +72,7 @@ export const pastSeason: Season = {
     { place: '2 место', title: 'Клавиатура ARDOR GAMING Viper', img: 'assets/prize-2.png' },
     { place: '3 место', title: 'Яндекс Станция Лайт 2', img: 'assets/prize-3.png' },
     { place: '4–6 место', title: '2000 ₽ на игровой аккаунт', img: 'assets/prize-4-6.png' },
-    { place: '7–10 место', title: '12 банок энергетика VOLT', img: 'assets/prize-7-10.png' },
+    { place: '7–10 место', title: '8 банок энергетика VOLT', img: 'assets/prize-7-10.png' },
   ],
   winners: [
     { place: '1 место', name: 'Артем Бородич', points: '38 700 баллов', photo: 'assets/winners/artem.webp' },
