@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 export const WHEEL_DB_URL = 'https://cyberx-wheel-api.sorokin1969s.workers.dev/api/public/rating'
-export const RATING_URL = 'https://cyberxwin81.github.io/cyberxseason2/#/rating'
+export const RATING_URL = 'https://sorokin1969s-hash.github.io/cyberx-season2/#/rating'
 const REFRESH_MS = 20000
 
 interface PublicTotals {
