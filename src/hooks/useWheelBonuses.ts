@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react'
 
-export const WHEEL_DB_URL = 'https://raw.githubusercontent.com/sorokin1969s-hash/cyberx-wheel/main/data/db.json'
+export const WHEEL_DB_URL = 'https://cyberx-wheel-api.sorokin1969s.workers.dev/api/public/rating'
 export const RATING_URL = 'https://cyberxwin81.github.io/cyberxseason2/#/rating'
 const REFRESH_MS = 20000
 
-interface DbSpin {
-  prizeKind?: string
-  points?: number
-  money?: number
+interface PublicTotals {
+  spins: number
+  points: number
+  energy: number
+  money: number
 }
 
-/** Живые счётчики из колеса фортуны: бонусы, энергетики, деньги на баланс. Обновляется каждые 20 секунд */
+/** Живые счётчики из публичного API: без полных телефонов и истории призов. */
 export function useWheelBonuses() {
   const [total, setTotal] = useState<number | null>(null)
   const [energy, setEnergy] = useState<number | null>(null)
@@ -26,23 +27,17 @@ export function useWheelBonuses() {
       try {
         const res = await fetch(WHEEL_DB_URL, { cache: 'no-store' })
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        const db = (await res.json()) as { spins?: DbSpin[] }
-        const list = Array.isArray(db?.spins) ? db.spins : []
-        const sum = list.reduce((acc, s) => acc + (s.prizeKind === 'points' ? Number(s.points) || 0 : 0), 0)
-        const energyCount = list.filter((s) => s.prizeKind === 'item').length
-        const moneySum = list.reduce(
-          (acc, s) => acc + (s.prizeKind === 'money' ? Number(s.money) || 0 : 0),
-          0,
-        )
+        const data = (await res.json()) as { totals?: PublicTotals }
+        if (!data.totals) throw new Error('Missing public totals')
         if (alive) {
-          setTotal(sum)
-          setEnergy(energyCount)
-          setMoney(moneySum)
-          setSpins(list.length)
+          setTotal(Number(data.totals.points) || 0)
+          setEnergy(Number(data.totals.energy) || 0)
+          setMoney(Number(data.totals.money) || 0)
+          setSpins(Number(data.totals.spins) || 0)
           setLoaded(true)
         }
       } catch {
-        // молча пропускаем — останется последнее удачное значение
+        // Сохраняем последнее удачное значение до следующего обновления.
       } finally {
         if (alive) timer = setTimeout(load, REFRESH_MS)
       }
